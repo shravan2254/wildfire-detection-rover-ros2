@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<robot name="our_bot" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<xacro:property name="body_color" value="Gazebo/Silver" />
+
+<gazebo>
+  <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+    <update_rate>50</update_rate>
+    
+    <left_joint>lbw</left_joint>
+    <right_joint>rbw</right_joint>
+    
+    <wheel_separation>0.28</wheel_separation>
+    <wheel_diameter>0.15</wheel_diameter>
+    
+    <max_wheel_torque>5000</max_wheel_torque>
+    <max_wheel_acceleration>10.0</max_wheel_acceleration>
+    
+    <command_topic>cmd_vel</command_topic>
+    <publish_odom>true</publish_odom>
+    <publish_odom_tf>true</publish_odom_tf>
+    <publish_wheel_tf>true</publish_wheel_tf>
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_link</robot_base_frame>
+  </plugin>
+</gazebo>
+
+<gazebo reference="base_link">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide> <gravity>true</gravity>
+</gazebo>
+
+<gazebo reference="front_right_wheel_1">
+  <material>${body_color}</material>
+  <mu1>0.1</mu1>
+  <mu2>0.1</mu2>
+  <self_collide>false</self_collide> </gazebo>
+
+<gazebo reference="front_left_wheel_1">
+  <material>${body_color}</material>
+  <mu1>0.1</mu1> 
+  <mu2>0.1</mu2>
+  <self_collide>false</self_collide> </gazebo>
+
+<gazebo reference="back_right_wheel_1">
+  <material>${body_color}</material>
+  <mu1>10.0</mu1>
+  <mu2>10.0</mu2>
+  <self_collide>false</self_collide> </gazebo>
+
+<gazebo reference="back_left_wheel_1">
+  <material>${body_color}</material>
+  <mu1>10.0</mu1>
+  <mu2>10.0</mu2>
+  <self_collide>false</self_collide> </gazebo>
+
+<gazebo reference="lidar_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="link_2_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="camera_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="link_1_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="link_3_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+</robot>

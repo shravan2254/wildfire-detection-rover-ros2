@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="fire_billboard">
+    <static>true</static>
+    <link name="link">
+      <visual name="fire_plane_NS">
+        <pose>0 0 0.75 0 0 0</pose>
+        <geometry><box><size>0.02 1.0 1.5</size></box></geometry>
+        <material>
+          <script>
+            <uri>model://fire_billboard/materials/scripts</uri>
+            <uri>model://fire_billboard/materials/textures</uri>
+            <name>Fire/Billboard</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="fire_plane_EW">
+        <pose>0 0 0.75 0 0 1.5708</pose>
+        <geometry><box><size>0.02 1.0 1.5</size></box></geometry>
+        <material>
+          <script>
+            <uri>model://fire_billboard/materials/scripts</uri>
+            <uri>model://fire_billboard/materials/textures</uri>
+            <name>Fire/Billboard</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="fire_base">
+        <pose>0 0 0.1 0 0 0</pose>
+        <geometry><cylinder><radius>0.2</radius><length>0.2</length></cylinder></geometry>
+        <material>
+          <ambient>1.0 0.3 0.0 1</ambient>
+          <diffuse>1.0 0.3 0.0 1</diffuse>
+          <emissive>0.8 0.2 0.0 1</emissive>
+        </material>
+      </visual>
+      <light name="fire_light" type="point">
+        <pose>0 0 1.0 0 0 0</pose>
+        <diffuse>1.0 0.5 0.1 1</diffuse>
+        <specular>0.3 0.1 0.0 1</specular>
+        <attenuation>
+          <range>6</range><constant>0.2</constant>
+          <linear>0.4</linear><quadratic>0.1</quadratic>
+        </attenuation>
+        <cast_shadows>false</cast_shadows>
+      </light>
+    </link>
+  </model>
+</sdf>

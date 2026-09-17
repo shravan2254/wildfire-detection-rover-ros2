@@ -1,0 +1,19 @@
+material Fire/Billboard
+{
+    technique
+    {
+        pass
+        {
+            lighting off
+            depth_write off
+            scene_blend alpha_blend
+            cull_hardware none
+            cull_software none
+            texture_unit
+            {
+                texture fire.png
+                filtering trilinear
+            }
+        }
+    }
+}
